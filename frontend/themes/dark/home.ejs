@@ -1,0 +1,112 @@
+<!-- Hero Section -->
+<section class="hero-section-dark text-white text-center py-5 mb-4">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Welcome to Brand Marketplace</h1>
+        <p class="lead text-light">Discover premium products from top brands worldwide</p>
+        <a href="/products" class="btn btn-light btn-lg">
+            <i class="bi bi-bag-fill me-2"></i>Shop Now
+        </a>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-light">
+            <i class="bi bi-stars me-2 text-warning"></i>Featured Products
+        </h2>
+        <a href="/products" class="text-decoration-none">View All <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row">
+        <% (featuredProducts || []).forEach(product => { %>
+        <div class="col-md-3 mb-4">
+            <div class="card product-card-dark h-100 border-secondary">
+                <img src="<%= product.image %>" class="card-img-top" alt="<%= product.name %>" style="height: 250px; object-fit: cover;">
+                <div class="card-body bg-dark text-light">
+                    <span class="badge bg-info mb-2"><%= product.brand %></span>
+                    <h5 class="card-title text-light"><%= product.name %></h5>
+                    <p class="card-text text-warning fw-bold fs-5">$<%= product.price.toFixed(2) %></p>
+                    <a href="/products/<%= product.id %>" class="btn btn-outline-light btn-sm w-100">
+                        <i class="bi bi-eye me-1"></i>View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+        <% }); %>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="container mt-5">
+    <h2 class="mb-4 text-light">
+        <i class="bi bi-grid-3x3-gap-fill me-2 text-info"></i>Shop by Category
+    </h2>
+    <div class="row text-center">
+        <div class="col-md-3 mb-3">
+            <a href="/products?category=electronics" class="text-decoration-none">
+                <div class="category-card-dark p-4 border border-secondary rounded bg-dark">
+                    <i class="bi bi-laptop fs-1 text-info"></i>
+                    <h5 class="mt-2 text-light">Electronics</h5>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="/products?category=clothing" class="text-decoration-none">
+                <div class="category-card-dark p-4 border border-secondary rounded bg-dark">
+                    <i class="bi bi-bag fs-1 text-info"></i>
+                    <h5 class="mt-2 text-light">Clothing</h5>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="/products?category=shoes" class="text-decoration-none">
+                <div class="category-card-dark p-4 border border-secondary rounded bg-dark">
+                    <i class="bi bi-shoe-alt fs-1 text-info"></i>
+                    <h5 class="mt-2 text-light">Shoes</h5>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="/products?category=accessories" class="text-decoration-none">
+                <div class="category-card-dark p-4 border border-secondary rounded bg-dark">
+                    <i class="bi bi-watch fs-1 text-info"></i>
+                    <h5 class="mt-2 text-light">Accessories</h5>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="container mt-5 mb-5">
+    <div class="row text-center">
+        <div class="col-md-3">
+            <div class="stats-card-dark p-4 bg-dark border border-secondary rounded">
+                <i class="bi bi-box-seam fs-1 text-warning"></i>
+                <h3 class="mt-3 text-light">10K+</h3>
+                <p class="text-muted">Products</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card-dark p-4 bg-dark border border-secondary rounded">
+                <i class="bi bi-people fs-1 text-success"></i>
+                <h3 class="mt-3 text-light">50K+</h3>
+                <p class="text-muted">Customers</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card-dark p-4 bg-dark border border-secondary rounded">
+                <i class="bi bi-star-fill fs-1 text-info"></i>
+                <h3 class="mt-3 text-light">4.8</h3>
+                <p class="text-muted">Rating</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card-dark p-4 bg-dark border border-secondary rounded">
+                <i class="bi bi-truck fs-1 text-danger"></i>
+                <h3 class="mt-3 text-light">Free</h3>
+                <p class="text-muted">Shipping</p>
+            </div>
+        </div>
+    </div>
+</section>

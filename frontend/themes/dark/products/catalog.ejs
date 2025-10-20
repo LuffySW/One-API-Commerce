@@ -1,0 +1,82 @@
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar Area -->
+        <aside class="col-md-3">
+            <%- sidebarArea %>
+        </aside>
+
+        <!-- Products Grid -->
+        <div class="col-md-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="text-light">
+                    <i class="bi bi-box-seam me-2 text-warning"></i>
+                    Products (<%= products.length %>)
+                </h2>
+                <select class="form-select w-auto bg-dark text-light border-secondary" id="sortBy">
+                    <option value="newest">Newest</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="popular">Most Popular</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <% products.forEach(product => { %>
+                <div class="col-md-4 mb-4">
+                    <div class="card product-card-dark h-100 border-secondary">
+                        <div class="position-relative">
+                            <img src="<%= product.image %>" class="card-img-top" alt="<%= product.name %>" style="height: 250px; object-fit: cover;">
+                            <span class="position-absolute top-0 end-0 m-2 badge bg-warning text-dark">New</span>
+                        </div>
+                        <div class="card-body bg-dark text-light">
+                            <span class="badge bg-info mb-2"><%= product.brand %></span>
+                            <h5 class="card-title text-light"><%= product.name %></h5>
+                            <p class="text-muted small"><%= product.category %></p>
+                            <div class="mb-2">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-half text-warning"></i>
+                                <small class="text-muted ms-1">(4.5)</small>
+                            </div>
+                            <p class="card-text text-warning fw-bold fs-5">$<%= product.price.toFixed(2) %></p>
+                            <div class="d-grid gap-2">
+                                <a href="/products/<%= product.id %>" class="btn btn-outline-light btn-sm">
+                                    <i class="bi bi-eye me-1"></i>View Details
+                                </a>
+                                <button class="btn btn-info btn-sm add-to-cart" data-id="<%= product.id %>">
+                                    <i class="bi bi-cart-plus me-1"></i>Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+
+            <!-- Pagination -->
+            <% if (pagination) { %>
+            <nav aria-label="Product pagination">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item <%= pagination.currentPage === 1 ? 'disabled' : '' %>">
+                        <a class="page-link bg-dark border-secondary text-light" href="?page=<%= pagination.currentPage - 1 %>">
+                            <i class="bi bi-chevron-left"></i> Previous
+                        </a>
+                    </li>
+                    <% for(let i = 1; i <= pagination.totalPages; i++) { %>
+                    <li class="page-item <%= i === pagination.currentPage ? 'active' : '' %>">
+                        <a class="page-link bg-dark border-secondary text-light" href="?page=<%= i %>"><%= i %></a>
+                    </li>
+                    <% } %>
+                    <li class="page-item <%= !pagination.hasNextPage ? 'disabled' : '' %>">
+                        <a class="page-link bg-dark border-secondary text-light" href="?page=<%= pagination.currentPage + 1 %>">
+                            Next <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <% } %>
+        </div>
+    </div>
+</div>

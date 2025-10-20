@@ -1,0 +1,17 @@
+#Abaikan semua folder node_modules
+**/node_modules/
+
+# Abaikan semua file .env (SANGAT PENTING!)
+**/.env
+
+# Abaikan log
+*.log
+/tmp/
+
+# Abaikan folder build (jika ada)
+**/dist/
+**/.next/
+
+# Abaikan file OS/IDE
+.DS_Store
+.vscode/

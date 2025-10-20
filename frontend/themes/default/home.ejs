@@ -1,0 +1,72 @@
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <!-- Hero Section -->
+<section class="hero-section bg-primary text-white text-center py-5 mb-4">
+    <div class="container">
+        <h1 class="display-4">Welcome to Brand Marketplace</h1>
+        <p class="lead">Discover premium products from top brands worldwide</p>
+        <a href="/products" class="btn btn-light btn-lg">Shop Now</a>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="container">
+    <h2 class="mb-4">Featured Products</h2>
+    <div class="row">
+        <% (featuredProducts || []).forEach(product => { %>
+        <div class="col-md-3 mb-4">
+            <div class="card product-card h-100">
+                <img src="<%= product.image %>" class="card-img-top" alt="<%= product.name %>" style="height: 250px; object-fit: cover;">
+                <div class="card-body">
+                    <span class="badge bg-secondary mb-2"><%= product.brand %></span>
+                    <h5 class="card-title"><%= product.name %></h5>
+                    <p class="card-text text-primary fw-bold">$<%= product.price.toFixed(2) %></p>
+                    <a href="/products/<%= product.id %>" class="btn btn-outline-primary btn-sm w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+        <% }); %>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="container mt-5">
+    <h2 class="mb-4">Shop by Category</h2>
+    <div class="row text-center">
+        <div class="col-md-3 mb-3">
+            <a href="/products?category=electronics" class="text-decoration-none">
+                <div class="category-card p-4 border rounded">
+                    <i class="bi bi-laptop fs-1 text-primary"></i>
+                    <h5 class="mt-2">Electronics</h5>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="/products?category=clothing" class="text-decoration-none">
+                <div class="category-card p-4 border rounded">
+                    <i class="bi bi-bag fs-1 text-primary"></i>
+                    <h5 class="mt-2">Clothing</h5>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="/products?category=shoes" class="text-decoration-none">
+                <div class="category-card p-4 border rounded">
+                    <i class="bi bi-shoe-alt fs-1 text-primary"></i>
+                    <h5 class="mt-2">Shoes</h5>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="/products?category=accessories" class="text-decoration-none">
+                <div class="category-card p-4 border rounded">
+                    <i class="bi bi-watch fs-1 text-primary"></i>
+                    <h5 class="mt-2">Accessories</h5>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+        <p class="col-md-8 fs-4">Welcome to the homepage. This content is from <code>home.ejs</code> and is rendered inside the main layout.</p>
+    </div>
+</div>

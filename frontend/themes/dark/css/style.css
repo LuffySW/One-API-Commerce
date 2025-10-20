@@ -1,0 +1,214 @@
+:root {
+    --dark-bg: #0d1117;
+    --dark-secondary: #161b22;
+    --dark-border: #30363d;
+    --dark-text: #c9d1d9;
+    --dark-accent: #58a6ff;
+}
+
+body.dark-theme {
+    background-color: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* Theme Switcher */
+.theme-switcher {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1000;
+}
+
+/* Hero Section Dark */
+.hero-section-dark {
+    background: linear-gradient(135deg, #1a1f2e 0%, #2d1b4e 100%);
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    border-radius: 10px;
+    margin: 0 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Product Cards Dark */
+.product-card-dark {
+    transition: transform 0.3s, box-shadow 0.3s;
+    background-color: var(--dark-secondary);
+    border: 1px solid var(--dark-border);
+}
+
+.product-card-dark:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(88, 166, 255, 0.3);
+    border-color: var(--dark-accent);
+}
+
+.product-card-dark .card-img-top {
+    border-bottom: 1px solid var(--dark-border);
+}
+
+/* Category Cards Dark */
+.category-card-dark {
+    transition: all 0.3s;
+    cursor: pointer;
+    background-color: var(--dark-secondary);
+}
+
+.category-card-dark:hover {
+    background-color: #1f2937;
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(88, 166, 255, 0.2);
+    border-color: var(--dark-accent) !important;
+}
+
+/* Stats Cards */
+.stats-card-dark {
+    transition: all 0.3s;
+}
+
+.stats-card-dark:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+/* Navbar Dark */
+.navbar-dark {
+    background-color: var(--dark-secondary) !important;
+    border-bottom: 1px solid var(--dark-border);
+}
+
+/* Footer Dark */
+footer {
+    background-color: var(--dark-secondary) !important;
+}
+
+/* Cards */
+.card {
+    background-color: var(--dark-secondary);
+    border-color: var(--dark-border);
+}
+
+.card-header {
+    background-color: #1f2937;
+    border-bottom: 1px solid var(--dark-border);
+}
+
+/* List Groups */
+.list-group-item {
+    background-color: var(--dark-secondary);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+.list-group-item:hover {
+    background-color: #1f2937;
+    color: var(--dark-accent);
+}
+
+/* Badges */
+.badge {
+    font-weight: 500;
+}
+
+/* Buttons */
+.btn-outline-light:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* Form Controls */
+.form-control, .form-select {
+    background-color: var(--dark-secondary);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--dark-secondary);
+    border-color: var(--dark-accent);
+    color: var(--dark-text);
+    box-shadow: 0 0 0 0.25rem rgba(88, 166, 255, 0.25);
+}
+
+/* Links */
+a {
+    color: var(--dark-accent);
+}
+
+a:hover {
+    color: #79c0ff;
+}
+
+/* Pagination */
+.pagination .page-link {
+    background-color: var(--dark-secondary);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+.pagination .page-link:hover {
+    background-color: #1f2937;
+    border-color: var(--dark-accent);
+    color: var(--dark-accent);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--dark-accent);
+    border-color: var(--dark-accent);
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    background-color: var(--dark-secondary);
+}
+
+.breadcrumb-item a {
+    color: var(--dark-accent);
+}
+
+/* Tabs */
+.nav-tabs .nav-link {
+    color: var(--dark-text);
+    background-color: transparent;
+    border-color: var(--dark-border);
+}
+
+.nav-tabs .nav-link.active {
+    background-color: var(--dark-secondary);
+    border-color: var(--dark-border) var(--dark-border) var(--dark-secondary);
+    color: var(--dark-accent);
+}
+
+.tab-content {
+    background-color: var(--dark-secondary);
+    border-color: var(--dark-border);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-section-dark h1 {
+        font-size: 2rem;
+    }
+    
+    .theme-switcher {
+        top: 70px;
+        right: 10px;
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--dark-border);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-accent);
+}
